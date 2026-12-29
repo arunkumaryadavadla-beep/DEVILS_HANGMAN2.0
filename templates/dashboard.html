@@ -1,0 +1,404 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Devil's Hangman | Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #070404;
+            color: white;
+            font-family: 'Cinzel', serif;
+            min-height: 100vh;
+        }
+
+        .background {
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 50% 20%, #310606 0%, transparent 55%),
+                linear-gradient(120deg, #080303, #170404, #050202);
+            z-index: -1;
+        }
+
+        header {
+            padding: 22px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #481010;
+            background: rgba(0,0,0,.5);
+        }
+
+        .logo {
+            color: #ff2929;
+            font-weight: 900;
+            letter-spacing: 3px;
+            font-size: 20px;
+            text-shadow: 0 0 15px red;
+        }
+
+        .logout {
+            text-decoration: none;
+            color: #ff6666;
+            border: 1px solid #8d1b1b;
+            padding: 10px 20px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 10px;
+            transition: .3s;
+        }
+
+        .logout:hover {
+            background: #a00000;
+            color: white;
+            box-shadow: 0 0 20px red;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 90%;
+            margin: 50px auto;
+        }
+
+        .welcome {
+            margin-bottom: 35px;
+        }
+
+        .welcome p {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+            color: #b34b4b;
+            letter-spacing: 4px;
+            margin-bottom: 12px;
+        }
+
+        .welcome h1 {
+            font-size: clamp(28px, 5vw, 46px);
+            text-shadow: 0 0 20px rgba(255,0,0,.5);
+        }
+
+        .welcome h1 span {
+            color: #d00000;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            padding: 30px;
+            background: linear-gradient(120deg, #190707, #0c0505);
+            border: 1px solid #6c1717;
+            margin-bottom: 35px;
+            box-shadow: 0 0 30px rgba(180,0,0,.12);
+        }
+
+        .avatar {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            background: #350808;
+            border: 2px solid #b30000;
+            display: grid;
+            place-items: center;
+            font-size: 40px;
+            box-shadow: 0 0 25px rgba(255,0,0,.3);
+        }
+
+        .profile h2 {
+            font-size: 23px;
+        }
+
+        .profile p {
+            font-family: 'Orbitron', sans-serif;
+            color: #999;
+            font-size: 10px;
+            margin-top: 10px;
+            letter-spacing: 1px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 40px;
+        }
+
+        .stat {
+            background: #120707;
+            border: 1px solid #521313;
+            padding: 25px 15px;
+            text-align: center;
+            transition: .3s;
+        }
+
+        .stat:hover {
+            border-color: red;
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px rgba(255,0,0,.2);
+        }
+
+        .stat .icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .stat h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: #ff3333;
+            font-size: 23px;
+        }
+
+        .stat p {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 9px;
+            color: #999;
+            margin-top: 10px;
+            letter-spacing: 2px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #f5dddd;
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .action-card {
+            padding: 30px;
+            background: linear-gradient(130deg, #210808, #100505);
+            border: 1px solid #6b1717;
+            transition: .3s;
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+            border-color: #ff2222;
+            box-shadow: 0 0 25px rgba(255,0,0,.15);
+        }
+
+        .action-card h2 {
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .action-card p {
+            font-size: 12px;
+            color: #999;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 24px;
+            background: #a00000;
+            border: 1px solid #ff2929;
+            text-decoration: none;
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 10px;
+            letter-spacing: 1px;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            background: #e00000;
+            box-shadow: 0 0 20px red;
+        }
+
+        .message {
+            padding: 12px;
+            margin-bottom: 20px;
+            background: #250909;
+            border: 1px solid #8b2424;
+            color: #ffaaaa;
+            font-size: 12px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #555;
+            font-size: 10px;
+            letter-spacing: 3px;
+            margin-top: 50px;
+        }
+
+        @media(max-width: 750px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .actions {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 450px) {
+            .profile {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            header {
+                padding: 20px;
+            }
+
+            .logo {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="background"></div>
+
+    <header>
+        <div class="logo">DEVIL'S HANGMAN</div>
+        <a href="{{ url_for('logout') }}" class="logout">LOGOUT</a>
+    </header>
+
+    <main class="container">
+
+        <div class="welcome">
+            <p>WELCOME TO THE CURSED WORLD</p>
+            <h1>YOUR <span>DARK REALM</span></h1>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <section class="profile">
+
+            <div class="avatar">♛</div>
+
+            <div>
+                <h2>{{ player.username }}</h2>
+                <p>GAME ID: {{ player.game_id }}</p>
+                <p>DEVIL LEVEL: {{ player.level }}</p>
+            </div>
+
+        </section>
+
+        <section class="stats">
+
+            <div class="stat">
+                <div class="icon">⚔️</div>
+                <h3>{{ player.level }}</h3>
+                <p>LEVEL</p>
+            </div>
+
+            <div class="stat">
+                <div class="icon">✨</div>
+                <h3>{{ player.xp }}</h3>
+                <p>EXPERIENCE</p>
+            </div>
+
+            <div class="stat">
+                <div class="icon">🪙</div>
+                <h3>{{ player.coins }}</h3>
+                <p>SOUL COINS</p>
+            </div>
+
+            <div class="stat">
+                <div class="icon">🏆</div>
+                <h3>{{ player.wins }}</h3>
+                <p>VICTORIES</p>
+            </div>
+
+        </section>
+
+        <h2 class="section-title">YOUR NEXT DESTINATION</h2>
+
+        <section class="actions">
+
+            <div class="action-card">
+                <h2>🔥 START NEW GAME</h2>
+
+                <p>
+                    Enter a new cursed challenge.
+                    Choose your difficulty and test your vocabulary.
+                </p>
+
+                
+<form action="{{ url_for('new_game') }}" method="POST">
+
+    <select
+        name="difficulty"
+        required
+        style="
+            width:100%;
+            padding:13px;
+            margin-bottom:15px;
+            background:#160707;
+            color:white;
+            border:1px solid #8d2929;
+            font-family:'Orbitron',sans-serif;
+            font-size:11px;
+        "
+    >
+        <option value="easy">EASY</option>
+        <option value="medium">MEDIUM</option>
+        <option value="hard">HARD</option>
+        <option value="nightmare">NIGHTMARE</option>
+        <option value="hell">HELL</option>
+    </select>
+
+    <button type="submit" class="btn">
+        START CHALLENGE
+    </button>
+
+</form>
+
+            </div>
+
+            <div class="action-card">
+                <h2>💀 CONTINUE JOURNEY</h2>
+
+                <p>
+                    Return to your previous saved game
+                    and continue your unfinished challenge.
+                </p>
+
+                {% if saved_game %}
+                    <a href="{{ url_for('resume_game') }}" class="btn">
+                        RESUME GAME
+                    </a>
+                {% else %}
+                    <span style="color:#888;font-size:11px;">
+                        NO SAVED GAME YET
+                    </span>
+                {% endif %}
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        DEVIL'S HANGMAN | YOUR DESTINY IS IN YOUR HANDS
+    </footer>
+
+</body>
+</html>

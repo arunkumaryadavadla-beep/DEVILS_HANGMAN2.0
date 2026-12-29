@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Devil Identity</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #080303;
+            color: white;
+            font-family: 'Cinzel', serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+        }
+
+        .background {
+            position: fixed;
+            inset: 0;
+            background:
+                linear-gradient(rgba(0,0,0,.8), rgba(0,0,0,.95)),
+                url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=2000&q=90");
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+        }
+
+        .register-box {
+            width: 100%;
+            max-width: 440px;
+            padding: 45px 35px;
+            background: rgba(10, 5, 5, .94);
+            border: 1px solid rgba(255, 0, 0, .5);
+            box-shadow: 0 0 50px rgba(160, 0, 0, .25);
+            text-align: center;
+            animation: appear 1s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .symbol {
+            font-size: 55px;
+            color: #d00000;
+            text-shadow: 0 0 25px red;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 27px;
+            letter-spacing: 3px;
+            color: #f5eeee;
+            text-shadow: 0 0 15px red;
+        }
+
+        .subtitle {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 9px;
+            letter-spacing: 3px;
+            color: #b42c2c;
+            margin: 15px 0 35px;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: #d65b5b;
+            margin-bottom: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            background: #130b0b;
+            border: 1px solid #512020;
+            outline: none;
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px;
+            transition: .3s;
+        }
+
+        input:focus {
+            border-color: #ff1717;
+            box-shadow: 0 0 15px rgba(255, 0, 0, .25);
+        }
+
+        button {
+            width: 100%;
+            padding: 17px;
+            margin-top: 15px;
+            background: #a00000;
+            border: 1px solid #ff2525;
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 800;
+            font-size: 11px;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        button:hover {
+            background: #e00000;
+            box-shadow: 0 0 25px red;
+            transform: translateY(-3px);
+        }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 12px;
+            color: #888;
+        }
+
+        .footer a {
+            color: #ff3838;
+            text-decoration: none;
+        }
+
+        .message {
+            padding: 12px;
+            margin-bottom: 18px;
+            background: #260d0d;
+            border: 1px solid #9b2222;
+            color: #ff7777;
+            font-size: 12px;
+        }
+
+        @media(max-width:480px) {
+            .register-box {
+                padding: 35px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="background"></div>
+
+    <div class="register-box">
+
+        <div class="symbol">♛</div>
+
+        <h1>CREATE IDENTITY</h1>
+
+        <p class="subtitle">
+            YOUR CURSED JOURNEY BEGINS
+        </p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('register') }}">
+
+            <div class="input-group">
+                <label>PLAYER NAME</label>
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Enter your name"
+                    maxlength="50"
+                    required
+                >
+            </div>
+
+            <div class="input-group">
+                <label>CREATE GAME ID</label>
+                <input
+                    type="text"
+                    name="game_id"
+                    placeholder="Minimum 4 characters"
+                    minlength="4"
+                    maxlength="30"
+                    required
+                >
+            </div>
+
+            <div class="input-group">
+                <label>CREATE PASSWORD</label>
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Minimum 8 characters"
+                    minlength="8"
+                    required
+                >
+            </div>
+
+            <button type="submit">
+                ENTER THE DARKNESS
+            </button>
+
+        </form>
+
+        <div class="footer">
+            Already have an identity?
+            <a href="{{ url_for('login') }}">Login</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

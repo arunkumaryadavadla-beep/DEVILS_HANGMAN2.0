@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DEVIL'S HANGMAN | Enter the Cursed World</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #050303;
+            color: white;
+            font-family: 'Cinzel', serif;
+            overflow-x: hidden;
+        }
+
+        .background {
+            position: fixed;
+            inset: 0;
+            background:
+                linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.92)),
+                url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=2000&q=90");
+
+            background-size: cover;
+            background-position: center;
+            z-index: -3;
+        }
+
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(
+                    circle at center,
+                    transparent 10%,
+                    rgba(110,0,0,.20) 70%,
+                    #000 100%
+                );
+            z-index: -2;
+        }
+
+        .particles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            background-image:
+                radial-gradient(#ff2525 1px, transparent 1px),
+                radial-gradient(#8b0000 1px, transparent 1px);
+            background-size: 90px 90px, 140px 140px;
+            animation: atmosphere 15s linear infinite;
+            opacity: .3;
+        }
+
+        @keyframes atmosphere {
+            from {
+                background-position: 0 0, 0 0;
+            }
+            to {
+                background-position: 300px 500px, -300px 400px;
+            }
+        }
+
+        nav {
+            width: 100%;
+            padding: 25px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,0,0,.2);
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            color: #ff2929;
+            text-shadow: 0 0 20px red;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            color: red;
+            text-shadow: 0 0 15px red;
+        }
+
+        .hero {
+            min-height: 82vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            animation: reveal 1.5s ease;
+        }
+
+        @keyframes reveal {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .subtitle {
+            font-family: 'Orbitron', sans-serif;
+            color: #ff3838;
+            font-size: 12px;
+            letter-spacing: 7px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: clamp(45px, 9vw, 105px);
+            font-weight: 900;
+            line-height: 1.1;
+            color: #f5eeee;
+            text-shadow:
+                0 0 10px #ff0000,
+                0 0 35px rgba(255,0,0,.7);
+        }
+
+        h1 span {
+            display: block;
+            color: #b40000;
+        }
+
+        .description {
+            max-width: 600px;
+            margin: 30px auto;
+            color: #aaa;
+            font-size: 14px;
+            line-height: 2;
+            letter-spacing: 1px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 35px;
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-weight: 800;
+            transition: .4s;
+            border: 1px solid #a00000;
+        }
+
+        .primary {
+            background: #a00000;
+            color: white;
+            box-shadow: 0 0 20px rgba(255,0,0,.3);
+        }
+
+        .secondary {
+            color: white;
+            background: rgba(0,0,0,.6);
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 30px red;
+            background: #e00000;
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            padding: 30px 15px 50px;
+            color: #777;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        .features span {
+            color: #e32626;
+            margin-right: 8px;
+        }
+
+        footer {
+            padding: 20px;
+            text-align: center;
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: #555;
+            border-top: 1px solid rgba(255,0,0,.15);
+        }
+
+        @media(max-width:600px) {
+            nav {
+                padding: 20px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 10px;
+            }
+
+            .logo {
+                font-size: 15px;
+                letter-spacing: 2px;
+            }
+
+            .features {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="background"></div>
+    <div class="overlay"></div>
+    <div class="particles"></div>
+
+    <nav>
+        <div class="logo">DEVIL'S HANGMAN</div>
+
+        <div class="nav-links">
+            <a href="/">HOME</a>
+            <a href="/login">LOGIN</a>
+            <a href="/register">REGISTER</a>
+        </div>
+    </nav>
+
+    <main class="hero">
+
+        <div class="hero-content">
+
+            <div class="subtitle">
+                ENTER THE WORLD OF DARKNESS
+            </div>
+
+            <h1>
+                DEVIL'S
+                <span>HANGMAN</span>
+            </h1>
+
+            <p class="description">
+                Every word hides a secret.
+                Every mistake brings darkness closer.
+                Challenge the Devil, conquer the cursed words,
+                and prove that you deserve to survive.
+            </p>
+
+            <div class="buttons">
+
+                <a href="/register" class="btn primary">
+                    CREATE IDENTITY
+                </a>
+
+                <a href="/login" class="btn secondary">
+                    CONTINUE GAME
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <section class="features">
+
+        <div><span>✦</span> DARK CHALLENGES</div>
+        <div><span>✦</span> CURSED LEVELS</div>
+        <div><span>✦</span> SAVE YOUR PROGRESS</div>
+
+    </section>
+
+    <footer>
+        DEVIL'S HANGMAN © 2026 | ENTER AT YOUR OWN RISK
+    </footer>
+
+</body>
+</html>

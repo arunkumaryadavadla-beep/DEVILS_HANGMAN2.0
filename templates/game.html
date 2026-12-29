@@ -1,0 +1,531 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DEVIL'S HANGMAN | Game</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 25px;
+            background: radial-gradient(ellipse at top, #351010, #100707 50%, #050505);
+            color: white;
+            font-family: 'Cinzel', serif;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 1px solid #672020;
+            padding-bottom: 20px;
+        }
+
+        .logo {
+            color: #ff3333;
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-shadow: 0 0 15px red;
+        }
+
+        .stats {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+        }
+
+        .stat {
+            background: #1a0b0b;
+            border: 1px solid #672020;
+            padding: 10px 14px;
+            border-radius: 7px;
+        }
+
+        .stat span {
+            color: #ff4545;
+        }
+
+        .heading {
+            text-align: center;
+            margin: 35px 0;
+        }
+
+        .heading h1 {
+            color: #ff3333;
+            font-size: clamp(26px, 5vw, 42px);
+            letter-spacing: 4px;
+            text-shadow: 0 0 25px #a00000;
+        }
+
+        .heading p {
+            color: #a78a8a;
+            margin-top: 10px;
+            font-size: 11px;
+            letter-spacing: 3px;
+        }
+
+        .game-panel {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #1c1010, #100909);
+            border: 1px solid #552020;
+            border-radius: 14px;
+            padding: 25px;
+            box-shadow: 0 0 25px #000;
+        }
+
+        .card h2 {
+            color: #ff4545;
+            font-size: 16px;
+            letter-spacing: 3px;
+            margin-bottom: 22px;
+            text-align: center;
+        }
+
+        .hangman {
+            min-height: 220px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 100px;
+            color: #ff2929;
+            text-shadow: 0 0 25px red;
+        }
+
+        .word {
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(22px, 4vw, 34px);
+            letter-spacing: 7px;
+            overflow-wrap: anywhere;
+            margin: 20px 0;
+            min-height: 45px;
+        }
+
+        .attempts {
+            text-align: center;
+            color: #c7a5a5;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px;
+        }
+
+        .attempts span {
+            color: #ff3333;
+        }
+
+        .difficulty {
+            text-align: center;
+            margin-top: 20px;
+            color: #aaa;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+        }
+
+        .difficulty span {
+            color: #ff4545;
+        }
+
+        .keyboard {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+        }
+
+        .key {
+            padding: 13px 4px;
+            border: 1px solid #783030;
+            background: #260e0e;
+            color: white;
+            border-radius: 7px;
+            font-family: 'Orbitron', sans-serif;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .key:hover:not(:disabled) {
+            background: #a00000;
+            box-shadow: 0 0 15px red;
+            transform: translateY(-3px);
+        }
+
+        .key:disabled {
+            opacity: .3;
+            cursor: not-allowed;
+        }
+
+        .message {
+            text-align: center;
+            color: #d5aaaa;
+            margin-top: 25px;
+            min-height: 35px;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .message.won {
+            color: #55ff99;
+        }
+
+        .message.lost {
+            color: #ff4444;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 7px;
+            border: 1px solid #8d2929;
+            background: #310c0c;
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+            transition: .2s;
+        }
+
+        .action-btn:hover {
+            background: #a00000;
+            box-shadow: 0 0 15px red;
+        }
+
+        @media(max-width: 750px) {
+            .game-panel {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 400px) {
+            body {
+                padding: 12px;
+            }
+
+            .card {
+                padding: 16px;
+            }
+
+            .keyboard {
+                gap: 5px;
+            }
+
+            .key {
+                padding: 10px 2px;
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body
+    data-game-id="{{ saved_game.id }}"
+    data-game-status="{{ saved_game.status }}"
+>
+
+<div class="container">
+
+    <header>
+
+        <div class="logo">☠ DEVIL'S HANGMAN</div>
+
+        <div class="stats">
+
+            <div class="stat">
+                LEVEL <span>{{ player.level }}</span>
+            </div>
+
+            <div class="stat">
+                XP <span>{{ player.xp }}</span>
+            </div>
+
+            <div class="stat">
+                COINS <span>{{ player.coins }}</span>
+            </div>
+
+        </div>
+
+    </header>
+
+    <div class="heading">
+        <h1>ENTER THE GAME</h1>
+        <p>ONE WORD. SIX CHANCES. NO MERCY.</p>
+    </div>
+
+    <div class="game-panel">
+
+        <section class="card">
+
+            <h2>YOUR FATE</h2>
+
+            <div class="hangman" id="hangman">☠</div>
+
+            <div class="word" id="word">
+                {% set guessed = saved_game.guessed_letters or "" %}
+                {% set ns = namespace(letters=[]) %}
+
+                {% for letter in saved_game.current_word %}
+                    {% if letter in guessed %}
+                        {% set ns.letters = ns.letters + [letter] %}
+                    {% else %}
+                        {% set ns.letters = ns.letters + ["_"] %}
+                    {% endif %}
+                {% endfor %}
+
+                {{ ns.letters | join(" ") }}
+            </div>
+
+            <div class="attempts">
+                LIVES REMAINING:
+
+                <span id="lives">
+                    {{ saved_game.max_attempts - saved_game.wrong_guesses }}
+                </span>
+
+                / {{ saved_game.max_attempts }}
+            </div>
+
+            <div class="difficulty">
+                DIFFICULTY:
+                <span>{{ saved_game.difficulty | upper }}</span>
+            </div>
+
+        </section>
+
+        <section class="card">
+
+            <h2>CHOOSE YOUR LETTER</h2>
+
+            <div class="keyboard" id="keyboard">
+
+                {% for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ" %}
+
+                    <button
+                        class="key"
+                        type="button"
+                        data-letter="{{ letter }}"
+                        {% if letter in guessed or saved_game.status != "playing" %}
+                            disabled
+                        {% endif %}
+                    >
+                        {{ letter }}
+                    </button>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="message" id="message">
+                {% if saved_game.status == "won" %}
+                    YOU HAVE ALREADY WON THIS GAME!
+                {% elif saved_game.status == "lost" %}
+                    THIS GAME HAS ENDED. START A NEW CHALLENGE!
+                {% else %}
+                    Your destiny awaits...
+                {% endif %}
+            </div>
+
+        </section>
+
+    </div>
+
+    <div class="actions">
+
+        <a href="{{ url_for('dashboard') }}" class="action-btn">
+            BACK TO DASHBOARD
+        </a>
+
+        <a href="{{ url_for('logout') }}" class="action-btn">
+            EXIT GAME
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+
+    const GAME_ID = document.body.dataset.gameId;
+const GAME_STATUS = document.body.dataset.gameStatus;
+
+    const buttons = document.querySelectorAll(".key");
+
+    const wordDisplay = document.getElementById("word");
+    const livesDisplay = document.getElementById("lives");
+    const messageDisplay = document.getElementById("message");
+    const hangmanDisplay = document.getElementById("hangman");
+
+    let gameOver = GAME_STATUS !== "playing";
+
+    function updateHangman(lives) {
+
+        if (lives === 6) {
+            hangmanDisplay.textContent = "☠";
+        } else if (lives >= 4) {
+            hangmanDisplay.textContent = "💀";
+        } else if (lives >= 2) {
+            hangmanDisplay.textContent = "👿";
+        } else {
+            hangmanDisplay.textContent = "🔥";
+        }
+    }
+
+    function showGameResult(status) {
+
+        gameOver = true;
+
+        buttons.forEach(function(button) {
+            button.disabled = true;
+        });
+
+        messageDisplay.classList.remove("won", "lost");
+
+        if (status === "won") {
+            messageDisplay.textContent =
+                "VICTORY! YOU DEFEATED THE DARKNESS!";
+
+            messageDisplay.classList.add("won");
+        }
+
+        if (status === "lost") {
+            messageDisplay.textContent =
+                "GAME OVER! THE DEVIL HAS CLAIMED YOUR SOUL!";
+
+            messageDisplay.classList.add("lost");
+        }
+    }
+
+    updateHangman(Number(livesDisplay.textContent.trim()));
+
+    if (gameOver) {
+        showGameResult(GAME_STATUS);
+    }
+
+    async function guessLetter(letter, button) {
+
+        if (gameOver || button.disabled) {
+            return;
+        }
+
+        button.disabled = true;
+
+        messageDisplay.textContent =
+            "The devil is judging your choice...";
+
+        try {
+
+            const response = await fetch(
+                `/api/guess/${GAME_ID}`,
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        letter: letter
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+
+                messageDisplay.textContent =
+                    data.error || "Something went wrong.";
+
+                button.disabled = false;
+                return;
+            }
+
+            wordDisplay.textContent = data.masked_word;
+
+            livesDisplay.textContent =
+                data.remaining_attempts;
+
+            messageDisplay.textContent = data.message;
+
+            updateHangman(data.remaining_attempts);
+
+            if (data.status !== "playing") {
+                showGameResult(data.status);
+            }
+
+        } catch (error) {
+
+            messageDisplay.textContent =
+                "Connection error. Please try again.";
+
+            button.disabled = false;
+        }
+    }
+
+    buttons.forEach(function(button) {
+
+        button.addEventListener("click", function() {
+
+            const letter = button.dataset.letter;
+
+            guessLetter(letter, button);
+
+        });
+
+    });
+
+    document.addEventListener("keydown", function(event) {
+
+        if (event.ctrlKey || event.altKey || event.metaKey) {
+            return;
+        }
+
+        const letter = event.key.toUpperCase();
+
+        if (!/^[A-Z]$/.test(letter)) {
+            return;
+        }
+
+        const button = document.querySelector(
+            '.key[data-letter="' + letter + '"]'
+        );
+
+        if (button) {
+            guessLetter(letter, button);
+        }
+
+    });
+
+</script>
+
+</body>
+</html>
